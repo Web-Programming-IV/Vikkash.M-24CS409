@@ -29,6 +29,7 @@ To understand the MERN Stack architecture and develop a simple web application u
 
 ## Program
 Backend-Server.js:
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -75,6 +76,7 @@ app.listen(5000, () => {
 });
 
 Frontend-App.jsx:
+
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 function App() {
