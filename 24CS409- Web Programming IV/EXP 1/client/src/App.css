@@ -1,0 +1,91 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #222;
+  background: #f4f6f8;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.container {
+  width: min(100% - 32px, 640px);
+  margin: 48px auto;
+  padding: 28px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 1.8rem;
+}
+
+.user-form {
+  display: grid;
+  gap: 10px;
+}
+
+.user-form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.user-form button {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  background: #1769aa;
+  font: inherit;
+  cursor: pointer;
+}
+
+.user-form button:hover {
+  background: #10558c;
+}
+
+.message {
+  margin: 16px 0;
+}
+
+.user-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.user-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .container {
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+  .user-list li {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
