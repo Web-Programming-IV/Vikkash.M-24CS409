@@ -30,21 +30,29 @@ To understand the MERN Stack architecture and develop a simple web application u
 ## Program
 Backend-Server.js:
 
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+
 const app = express();
+
+// Middleware
 app.use(cors());
 app.use(express.json());
-// MongoDB connection
-mongoose.connect("mongodb://127.0.0.1:27017/mern_demo")
+
+// MongoDB Connection
+mongoose
+    .connect("mongodb://127.0.0.1:27017/mern_demo")
     .then(() => console.log("MongoDB Connected"))
-    .catch(err => console.log(err));
+    .catch((err) => console.log(err));
+
 // User Schema
 const User = mongoose.model("User", {
     name: String,
     email: String
 });
+
 // Add User API
 app.post("/users", async (req, res) => {
     try {
@@ -52,38 +60,53 @@ app.post("/users", async (req, res) => {
             name: req.body.name,
             email: req.body.email
         });
+
         await user.save();
+
         res.status(201).json({
             message: "User Added Successfully",
-            user: user       
- });
+            user: user
+        });
+
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            message: error.message
+        });
     }
 });
+
 // Get Users API
 app.get("/users", async (req, res) => {
     try {
         const users = await User.find();
         res.json(users);
+
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            message: error.message
+        });
     }
 });
+
 // Start Server
 app.listen(5000, () => {
     console.log("Server running on port 5000");
 });
 
+
 Frontend-App.jsx:
+
 
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+
 function App() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [users, setUsers] = useState([]);
+
     const API = "http://localhost:5000/users";
+
     // Fetch Users
     const getUsers = async () => {
         const response = await axios.get(API);
@@ -93,18 +116,25 @@ function App() {
     useEffect(() => {
         getUsers();
     }, []);
+
     // Add User
     const addUser = async (e) => {
         e.preventDefault();
+
         await axios.post(API, { name, email });
+
         alert("User Added Successfully!");
+
         setName("");
         setEmail("");
+
         getUsers();
     };
+
     return (
         <div>
             <h1>MERN Stack - User Management</h1>
+
             <form onSubmit={addUser}>
                 <input
                     type="text"
@@ -113,7 +143,10 @@ function App() {
                     onChange={(e) => setName(e.target.value)}
                     required
                 />
-                <br /><br />
+
+                <br />
+                <br />
+
                 <input
                     type="email"
                     placeholder="Enter Email"
@@ -121,10 +154,15 @@ function App() {
                     onChange={(e) => setEmail(e.target.value)}
                     required
                 />
-                <br /><br />
+
+                <br />
+                <br />
+
                 <button type="submit">Add User</button>
             </form>
+
             <h2>User Details</h2>
+
             {users.map((user) => (
                 <div key={user._id}>
                     <p>Name: {user.name}</p>
@@ -135,7 +173,9 @@ function App() {
         </div>
     );
 }
+
 export default App;
+
 
 ## Output
 <img width="1917" height="971" alt="Screenshot 2026-12-15 204514" src="https://github.com/user-attachments/assets/a4d40353-4e70-48de-bf8c-70e586030045" />
