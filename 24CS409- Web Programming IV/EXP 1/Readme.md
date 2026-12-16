@@ -5,9 +5,7 @@
 Introduction to MERN Stack
 
 ## Aim
-To understand the MERN Stack architecture and develop a simple web application 
-using MongoDB, Express.js, React.js, and Node.js. The application stores and retrieves 
-user details from a MongoDB database.
+To understand the MERN Stack architecture and develop a simple web application using MongoDB, Express.js, React.js, and Node.js. The application stores and retrieves user details from a MongoDB database.
 
 ## Algorithm
 1. Start the application development process.
@@ -140,9 +138,8 @@ export default App;
 ## Output
 <img width="1917" height="971" alt="Screenshot 2026-12-15 204514" src="https://github.com/user-attachments/assets/a4d40353-4e70-48de-bf8c-70e586030045" />
 ## Result
-Thus, a simple web application was successfully developed using the MERN Stack. The 
-application demonstrates how MongoDB, Express.js, React.js, and Node.js work 
-together to store and retrieve user information.
+
+Thus, a simple web application was successfully developed using the MERN Stack. The application demonstrates how MongoDB, Express.js, React.js, and Node.js work together to store and retrieve user information.
 
 ## Date of Submission
 15/12/2026
