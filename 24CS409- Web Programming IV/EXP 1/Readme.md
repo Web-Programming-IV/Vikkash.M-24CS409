@@ -28,8 +28,7 @@ To understand the MERN Stack architecture and develop a simple web application u
 • React.js
 
 ## Program
-Backend-Server.js:
-
+Backend server.js:
 
 const express = require("express");
 const mongoose = require("mongoose");
@@ -92,6 +91,7 @@ app.get("/users", async (req, res) => {
 app.listen(5000, () => {
     console.log("Server running on port 5000");
 });
+
 
 
 Frontend-App.jsx:
