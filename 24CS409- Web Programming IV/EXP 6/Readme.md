@@ -1,78 +1,50 @@
-# SmartRoom – Roommate Expense Splitter (EXP 6)
+# EXPERIMENT 06
 
-Experiment 6 connects the SmartRoom React interface to an Express API backed by MongoDB. The client preserves the EXP 5 visual design and validation. User, room, and expense data are loaded from authenticated API requests; there is no hardcoded dashboard data.
+## Title
+Connecting Frontend and Backend in a Full-Stack Application
 
-## Requirements
+## Aim
+To connect the SmartRoom React frontend to an authenticated Express API backed by MongoDB and manage room and expense data through REST requests.
 
-- Node.js 20.19+ (Vite 8 requirement) and npm
-- MongoDB connection string (local MongoDB or MongoDB Atlas)
+## Algorithm
+1. Configure the MongoDB connection, JWT secret, and allowed frontend origin.
+2. Start the Express API and connect it to MongoDB.
+3. Register or authenticate a user and receive a JWT.
+4. Store the token for client requests and attach it as a bearer token in the authorization header.
+5. Request the user's rooms and select a room to retrieve its details, expenses, and balances.
+6. Submit room or expense changes through the corresponding API endpoints.
+7. Validate authorization and room membership on the server before reading or changing private records.
+8. Display responses and request errors in the React interface.
 
-## Configure and run
+## Software Required
+Node.js, npm, MongoDB, Express.js, Mongoose, React, Vite, Axios, JWT, bcryptjs, and a web browser.
 
-Open two terminals from the `EXP 6` directory.
+## Program
+The Express application and API mounting are implemented in `server/server.js`; authentication, room, and expense logic is organized in `server/controllers/`, `server/routes/`, and `server/middleware/`. The React client uses `client/src/services/api.js` for requests and `client/src/App.jsx` for the user interface.
 
-### Backend
+The client adds the saved token to each API request:
 
-```powershell
-cd server
-Copy-Item .env.example .env
+```js
+const token = sessionStorage.getItem('smartroom_token')
+if (token) config.headers.Authorization = `Bearer ${token}`
 ```
 
-Edit `server/.env` and set `MONGO_URI` and a private random `JWT_SECRET` of at least 32 characters. Keep `.env` out of source control.
+The API service retrieves a room's expenses using:
 
-```powershell
-npm install
-npm run dev
+```js
+export async function getRoomExpenses(roomId) {
+  const { data } = await api.get(`/expenses/room/${roomId}`)
+  return data.expenses
+}
 ```
 
-The API listens on `http://localhost:5000`. Configure `CLIENT_ORIGIN` if the frontend is served from a different origin; multiple allowed origins may be comma-separated. The defaults allow both `localhost:5173` and `127.0.0.1:5173`.
+The backend provides authentication, room, and expense routes under `/api`. Room and expense operations require an authenticated user and enforce membership checks. Expense records support equal and unequal shares.
 
-### Frontend
+## Output
+With MongoDB and the API configured, the frontend displays authenticated room and expense data returned by the backend. Room and expense operations update persisted records; unauthorized requests are rejected. The project includes automated server and client tests, but no test execution result or screenshot is reported here.
 
-```powershell
-cd client
-Copy-Item .env.example .env
-npm install
-npm run dev
-```
+## Result
+The React frontend and Express/MongoDB backend were connected through authenticated REST endpoints for account, room, and expense operations.
 
-By default the client calls `http://localhost:5000/api`. Set `VITE_API_URL` in `client/.env` when using a different API URL. Open the Vite URL printed in the terminal (normally `http://localhost:5173`).
-
-## API endpoints
-
-All private routes require `Authorization: Bearer <JWT>`.
-
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| POST | `/api/auth/register` | Register a user and return a JWT |
-| POST | `/api/auth/login` | Authenticate and return a JWT |
-| GET | `/api/auth/profile` | Fetch the authenticated profile |
-| POST | `/api/rooms` | Create a room; optional `members` contains existing account emails |
-| GET | `/api/rooms` | List rooms for the authenticated user |
-| GET | `/api/rooms/:roomId` | Fetch an authorized room and its members |
-| POST | `/api/rooms/:roomId/members` | Add existing SmartRoom accounts by email |
-| POST | `/api/expenses` | Add an expense and calculate member shares |
-| GET | `/api/expenses/room/:roomId` | Fetch a room's expenses |
-| GET | `/api/expenses/room/:roomId/balances` | Fetch room totals and member net balances |
-| PUT | `/api/expenses/:expenseId` | Update an authorized room expense |
-| DELETE | `/api/expenses/:expenseId` | Delete an authorized room expense |
-| GET | `/api/health` | Check API availability |
-
-Expense payloads use `amount` in rupees, a `roomId`, `paidBy` user ID, and `splitType` (`equal` or `unequal`). Unequal splits include a `shares` list of `{ "memberId": "<user id>", "amount": 12.34 }` entries. The API validates that every room member appears once and that shares sum to the expense, using paise precision.
-
-Room members must have registered SmartRoom accounts before they can be added. Signup creates the user's first room. Room data is private to its members; expense reads and mutations verify membership on the server.
-
-## Tests and production build
-
-```powershell
-cd server
-npm test
-```
-
-```powershell
-cd client
-npm test
-npm run build
-```
-
-The split and form-validation tests do not require MongoDB. Full authentication and persistence require a reachable MongoDB instance and configured environment.
+## Date of Submission
+20/12/2026

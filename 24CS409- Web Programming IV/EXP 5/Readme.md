@@ -1,110 +1,46 @@
-# EXP 5: Form Validation and Error Handling in React
+# EXPERIMENT 05
 
-## Project information
-
-- **Project:** SmartRoom – Roommate Expense Splitter
-- **Experiment:** 5
-- **Technologies:** React, React DOM, JavaScript, Vite, HTML, CSS, and Node.js built-in test runner
-- **Application scope:** Frontend demo with client-side validation and in-memory sample records; no backend is included.
+## Title
+Form Validation and Error Handling in React
 
 ## Aim
+To validate values entered in React forms and provide field-specific error messages before updating the demonstration interface.
 
-To validate user-entered authentication, room, and expense form values in React and present field-specific feedback before changing the interface state.
+## Algorithm
+1. Collect input values from the authentication, room-creation, and expense forms.
+2. Pass the values to the corresponding validation function.
+3. Check required fields, email format, password length and confirmation, positive expense amount, allowed category, selected member, and room-member details as applicable.
+4. If validation errors exist, display them beside the corresponding fields and do not submit the form action.
+5. If the values are valid, update the application state for the requested demonstration action.
+6. Run the existing utility tests for validation rules and expense-balance calculations.
 
-## Introduction
+## Software Required
+Node.js, npm, React, React DOM, Vite, JavaScript, HTML, CSS, and Node.js built-in `node:test` and `node:assert` modules.
 
-Forms accept information that may be missing, malformed, or inconsistent. Client-side validation can help users correct those values before continuing, while clear error messages make form behavior easier to understand. This SmartRoom experiment validates the demo login/sign-up, room creation, and expense forms. It also has automated tests for the validation helpers and equal-split balance calculation. It does not send form data to a backend.
+## Program
+Validation functions are defined in `client/src/utils/validation.js` and used by the form components in `client/src/components/`. The parent component `client/src/App.jsx` stores demo users, rooms, and expenses in React state. Utility tests are in `client/src/utils/validation.test.js`.
 
-## Technologies used
+The expense validator checks for a title and a positive numeric amount:
 
-- **React and React DOM:** Components, hooks, and state updates.
-- **JavaScript ES modules:** Form validation and expense calculations.
-- **Vite:** Development and production build tooling.
-- **Node.js `node:test` and `node:assert`:** Tests for the frontend utility functions.
-- **HTML and CSS:** Accessible forms, inline feedback, and page layout.
+```js
+if (!values.title.trim()) {
+  errors.title = 'Expense title is required.'
+}
 
-## Project folder structure
-
-```text
-EXP 5/
-├── Readme.md
-├── Form Validation , Error Handling in React.docx
-└── client/
-    ├── .gitignore
-    ├── index.html
-    ├── package.json
-    ├── package-lock.json
-    ├── public/
-    │   └── favicon.svg
-    └── src/
-        ├── App.jsx
-        ├── App.css
-        ├── index.css
-        ├── main.jsx
-        ├── components/
-        │   ├── AuthScreen.jsx
-        │   ├── CreateRoomModal.jsx
-        │   ├── ExpenseForm.jsx
-        │   ├── ExpenseTable.jsx
-        │   ├── RoomMembers.jsx
-        │   └── Sidebar.jsx
-        └── utils/
-            ├── expenseSplit.js
-            ├── validation.js
-            └── validation.test.js
+if (!String(values.amount).trim()) {
+  errors.amount = 'Amount is required.'
+} else if (!Number.isFinite(Number(values.amount)) || Number(values.amount) <= 0) {
+  errors.amount = 'Enter an amount greater than ₹0.'
+}
 ```
 
-## Implementation details
+The form components use the returned error object to render inline feedback. The form actions are client-side demonstrations and do not send data to a backend.
 
-- `client/src/utils/validation.js` exports validators for login, sign-up, expense entry, and room creation. It checks required values, email syntax, password length and confirmation, positive expense amount, allowed category, selected room member, room name, and roommate contact fields.
-- `client/src/components/AuthScreen.jsx` validates login/sign-up input, tracks field errors, and updates those errors after the form has been submitted. The authentication itself is a demo interaction, not a server request.
-- `client/src/components/ExpenseForm.jsx` and `CreateRoomModal.jsx` validate expense and room inputs and render inline field messages.
-- `client/src/App.jsx` holds sample members, expenses, room state, and success notifications in React state. Adding, editing, removing expenses, and creating a room update that in-memory state. Data resets on a page refresh.
-- `client/src/utils/expenseSplit.js` calculates balances by distributing all expense cents equally among current members and comparing each member's paid amount with their share.
-- `client/src/utils/validation.test.js` uses Node's built-in test modules to check valid and invalid form values and a balance calculation.
-
-This is client-side validation and demo error feedback. No Express API, database persistence, server-side validation, or real account authentication is included in this experiment.
-
-## Installation and setup
-
-No database or environment file is required. Install the frontend dependencies:
-
-```powershell
-Set-Location "24CS409- Web Programming IV\EXP 5\client"
-npm install
-```
-
-## Execution instructions
-
-Start the Vite development server:
-
-```powershell
-npm run dev
-```
-
-Open the local URL printed by Vite. Run the existing utility tests with:
-
-```powershell
-npm test
-```
-
-Other scripts configured in `client/package.json`:
-
-```powershell
-npm run build
-npm run preview
-```
-
-There is no lint script in this package.
-
-## Expected output
-
-The browser displays the SmartRoom demo authentication page and, after a valid demo submission, the expense dashboard. Invalid fields show inline messages such as a required-value message, an invalid email message, a non-positive amount message, or a roommate contact error. Valid expense and room forms update the current in-memory dashboard. The test command reports the results of the existing validation and expense-splitting tests.
+## Output
+Invalid values produce field-level messages in the browser. Valid demo form submissions update the in-memory interface. The package also provides utility tests for validation and balance calculations; this README does not claim a test execution result or include an execution screenshot.
 
 ## Result
+Client-side form validation and error feedback were implemented for the demonstration authentication, room, and expense forms, with automated tests for utility functions.
 
-Client-side validators and field-level error messages were integrated into the SmartRoom demo forms, with automated tests for the validation and balance utilities.
-
-## Conclusion
-
-This experiment demonstrates how to validate form values in React, update feedback as users correct input, and verify pure utility behavior with automated tests. Its validation improves the demo interface but does not replace server-side validation in a production application.
+## Date of Submission
+20/12/2026

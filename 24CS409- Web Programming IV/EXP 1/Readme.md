@@ -1,112 +1,47 @@
-# EXP 1: Introduction to MERN Stack
+# EXPERIMENT 01
 
-## Project information
-
-- **Project:** SmartRoom – Roommate Expense Splitter
-- **Experiment:** 1
-- **Technologies:** MongoDB, Mongoose, Node.js, Express, React, Vite, Axios, and CSS
+## Title
+Introduction to MERN Stack
 
 ## Aim
+To demonstrate how a React client communicates with an Express and Node.js API to create and display user records stored in MongoDB.
 
-To introduce the MERN stack by connecting a React user interface to an Express and MongoDB backend, and to demonstrate basic user-record creation and display.
+## Algorithm
+1. Load the server configuration and connect to MongoDB.
+2. Start the Express server with JSON request parsing and CORS enabled.
+3. Define a Mongoose user model with name and email fields.
+4. When the React page loads, request the user list from `GET /users` and display the returned records.
+5. When a user submits the form, send the name and email to `POST /users`.
+6. Validate that both values are present, save the record in MongoDB, and return the created user.
+7. Update the displayed list and show loading, empty, success, or request-error messages as applicable.
 
-## Introduction
+## Software Required
+Node.js, npm, MongoDB, Express.js, Mongoose, React, Vite, Axios, and a web browser.
 
-MERN is a web development stack made up of MongoDB, Express, React, and Node.js. In this introductory SmartRoom exercise, the backend stores simple user records in MongoDB. The React page retrieves and displays those records and submits a form to add another one. This is a basic user-management demonstration; it is not the complete roommate expense application.
+## Program
+The backend implementation is in `server/server.js` and `server/models/User.js`. The React form and user list are implemented in `client/src/App.jsx`; `client/src/main.jsx` mounts the application.
 
-## Technologies used
+The backend creates a user after checking the required fields:
 
-- **MongoDB and Mongoose:** Persistent storage and the `User` schema.
-- **Node.js and Express:** HTTP server and `/users` API.
-- **React and Vite:** Client interface and development server.
-- **Axios:** HTTP requests from React to Express.
-- **CORS and dotenv:** Cross-origin requests and server environment configuration.
-
-## Project folder structure
-
-```text
-EXP 1/
-├── .gitignore
-├── Readme.md
-├── client/
-│   ├── index.html
-│   ├── package.json
-│   ├── package-lock.json
-│   └── src/
-│       ├── App.jsx
-│       ├── App.css
-│       └── main.jsx
-└── server/
-    ├── .env.example
-    ├── package.json
-    ├── package-lock.json
-    ├── server.js
-    └── models/
-        └── User.js
+```js
+const user = await User.create({ name, email });
+res.status(201).json(user);
 ```
 
-## Implementation details
+The client loads existing records and prepends a newly created record to its React state:
 
-- `server/models/User.js` defines a Mongoose user with a required, trimmed name and email and automatic `createdAt`/`updatedAt` timestamps.
-- `server/server.js` connects to MongoDB, enables CORS and JSON request bodies, and implements `GET /users` and `POST /users`. The GET route sorts newest records first. The POST route requires non-empty name and email fields.
-- `client/src/App.jsx` loads the user list when the page mounts, submits the add-user form with Axios, and shows loading, empty, and request-message states.
-- `client/src/main.jsx` mounts the React application; `client/src/App.css` styles the page.
-
-The client uses `http://localhost:5000/users` as its API URL. No authentication or password handling is implemented in this experiment.
-
-## Installation and setup
-
-Install dependencies separately in the client and server directories:
-
-```powershell
-Set-Location "24CS409- Web Programming IV\EXP 1\server"
-npm install
+```js
+const response = await axios.post(API_URL, { name, email });
+setUsers((currentUsers) => [response.data, ...currentUsers]);
 ```
 
-Copy `server/.env.example` to `server/.env` and set your own MongoDB connection string. For example, use the placeholder below rather than committing credentials:
+The API reads records from MongoDB in descending creation-date order. The client uses `http://localhost:5000/users`.
 
-```dotenv
-MONGO_URI=<your MongoDB connection string>
-PORT=5000
-```
-
-The example connection string in the environment template is for local development. Use your own value if MongoDB is hosted elsewhere. Keep `server/.env` private.
-
-In a second terminal:
-
-```powershell
-Set-Location "24CS409- Web Programming IV\EXP 1\client"
-npm install
-```
-
-## Execution instructions
-
-Start the backend first. Its `dev` script runs Nodemon; its `start` script runs Node directly.
-
-**Terminal 1 — backend**
-
-```powershell
-Set-Location "24CS409- Web Programming IV\EXP 1\server"
-npm run dev
-```
-
-**Terminal 2 — frontend**
-
-```powershell
-Set-Location "24CS409- Web Programming IV\EXP 1\client"
-npm run dev
-```
-
-Open the Vite URL printed in the client terminal. The client also provides `npm run build` and `npm run preview` scripts.
-
-## Expected output
-
-The page displays a user-entry form and a user list. Existing records are requested from MongoDB through `GET /users`; submitting a valid name and email sends `POST /users` and adds the returned record to the list. An empty list, loading text, or request error message is displayed as applicable.
+## Output
+The browser displays a user-entry form and the records returned by the API. Submitting a name and email adds the saved user to the visible list. Loading, empty-list, and request-message states are shown where applicable. No execution screenshot is included in this README.
 
 ## Result
+A basic MERN application was implemented in which React communicates with an Express API and Mongoose stores and retrieves user records in MongoDB.
 
-A basic MERN application was assembled: React communicates with an Express API, and Mongoose reads and creates MongoDB user records.
-
-## Conclusion
-
-This experiment introduces the data flow between a React client, an Express/Node.js server, and MongoDB. It demonstrates the core MERN stack without adding later SmartRoom functionality such as authentication or expense splitting.
+## Date of Submission
+20/12/2026
