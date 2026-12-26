@@ -3741,7 +3741,9 @@ test('payer keeps their own share out of what others owe', () => {
 ```
 
 ## Output
-Invalid values produce field-level messages in the browser. Valid demo form submissions update the in-memory interface. The package also provides utility tests for validation and balance calculations; this README does not claim a test execution result or include an execution screenshot.
+The following screenshot shows actual client-side validation for an invalid email address.
+
+![Form validation error](Output/01-form-validation-errors.png)
 
 ## Result
 Client-side form validation and error feedback were implemented for the demonstration authentication, room, and expense forms, with automated tests for utility functions.

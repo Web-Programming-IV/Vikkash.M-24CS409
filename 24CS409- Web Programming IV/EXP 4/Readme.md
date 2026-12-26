@@ -349,7 +349,9 @@ startServer().catch((error) => {
 ```
 
 ## Output
-Valid registration creates an account with a hashed password. Valid login returns a JWT and safe user information. A verified bearer token allows access to the profile endpoint; invalid credentials or missing/invalid tokens return authentication errors. No execution screenshot is included in this README.
+The following screenshot shows the actual protected profile endpoint rejecting a request that does not contain a bearer token.
+
+![Unauthorized protected route response](Output/01-protected-route-unauthorized.png)
 
 ## Result
 An authentication API was implemented with MongoDB user records, bcrypt password hashing, JWT login tokens, and a protected profile route.

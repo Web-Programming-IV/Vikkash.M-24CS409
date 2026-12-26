@@ -222,7 +222,9 @@ startServer().catch((error) => {
 ```
 
 ## Output
-The running API returns user records as JSON. POST, PUT, and DELETE requests create, update, and remove records in MongoDB. Invalid IDs and missing users return error responses with appropriate HTTP status codes. No execution screenshot is included in this README.
+The following screenshot shows an actual POST-created user returned by the running REST API and temporary MongoDB instance.
+
+![REST API user response](Output/01-rest-api-users-output.png)
 
 ## Result
 A MongoDB-backed REST API was implemented with Express.js to perform CRUD operations on user records.

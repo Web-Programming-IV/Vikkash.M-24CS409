@@ -5335,7 +5335,9 @@ test('unequal split must reconcile and include each room member once', () => {
 ```
 
 ## Output
-With MongoDB and the API configured, the frontend displays authenticated room and expense data returned by the backend. Room and expense operations update persisted records; unauthorized requests are rejected. The project includes automated server and client tests, but no test execution result or screenshot is reported here.
+The following screenshot shows the actual SmartRoom frontend authentication interface running locally.
+
+![Frontend authentication interface](Output/01-smartroom-login-interface.png)
 
 ## Result
 The React frontend and Express/MongoDB backend were connected through authenticated REST endpoints for account, room, and expense operations.

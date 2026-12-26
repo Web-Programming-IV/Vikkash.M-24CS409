@@ -6611,7 +6611,11 @@ module.exports = {
 ```
 
 ## Output
-In a configured two-user session, room members can see authorized room updates and online-presence changes without refreshing the page. The implementation includes socket authorization and event tests; persistent live behavior requires MongoDB and the configured API. No execution screenshot is included in this README.
+The following screenshot shows the actual SmartRoom realtime experiment interface running locally.
+
+![Realtime SmartRoom interface](Output/01-realtime-smartroom-interface.png)
+
+Multi-client live-update and real-time presence evidence requires two configured browser sessions connected to a running MongoDB-backed Socket.IO backend.
 
 ## Result
 SmartRoom was extended with JWT-authenticated Socket.IO connections, membership-checked room channels, and real-time notifications for room activity and presence.

@@ -392,7 +392,9 @@ startServer().catch((error) => {
 ```
 
 ## Output
-The browser displays a user-entry form and the records returned by the API. Submitting a name and email adds the saved user to the visible list. Loading, empty-list, and request-message states are shown where applicable. No execution screenshot is included in this README.
+The following screenshot shows the actual MERN introduction interface running in the browser.
+
+![MERN user management interface](Output/01-user-management-interface.png)
 
 ## Result
 A basic MERN application was implemented in which React communicates with an Express API and Mongoose stores and retrieves user records in MongoDB.

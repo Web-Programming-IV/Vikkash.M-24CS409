@@ -73,3 +73,16 @@ npm run preview
 - `/api/analytics`
 
 Room and expense endpoints require a JWT and enforce room membership. MongoDB expense indexes are created from the Expense model at startup.
+
+## Output
+The following screenshot shows the deployable SmartRoom frontend running locally for final interface verification.
+
+![Local SmartRoom deployment interface](Output/01-local-deployment-interface.png)
+
+Cloud deployment evidence is not claimed here because no MongoDB Atlas account, hosting credentials, or live deployment URL was provided.
+
+## Result
+The complete SmartRoom MERN application was prepared as an independently manageable cloud deployment project with environment-based configuration, health checks, authentication, room and expense APIs, real-time Socket.IO support, analytics, and production build scripts.
+
+## Date of Submission
+26/12/2026

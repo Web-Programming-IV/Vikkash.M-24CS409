@@ -1736,7 +1736,11 @@ module.exports = { calculateBalances };
 ```
 
 ## Output
-After authentication, the dashboard displays rooms and the selected room's members, expenses, and balance summary. Users can switch rooms, search and filter expense records, change sorting, and refresh the view. Loading, empty, and request-error states are also presented. No execution screenshot is included in this README.
+The following screenshot shows the actual SmartRoom MongoDB data-interface login screen running locally.
+
+![MongoDB data interface](Output/01-mongodb-data-interface.png)
+
+A signed-in database-record screenshot requires an available MongoDB URI and account data.
 
 ## Result
 Authenticated MongoDB records were retrieved through Express and Mongoose endpoints and displayed dynamically in React, with room-membership checks and data-view controls.

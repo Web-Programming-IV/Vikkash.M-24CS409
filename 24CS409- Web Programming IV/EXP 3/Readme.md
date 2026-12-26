@@ -2765,7 +2765,9 @@ export default defineConfig({
 ```
 
 ## Output
-After submitting the demonstration authentication form, the browser displays sample room members, balances, summary cards, an expense form, and an expense table. Expense additions, edits, deletions, and category filtering affect the in-memory sample data. Refreshing restores the initial data. No execution screenshot is included in this README.
+The following screenshot shows the actual React dashboard output after submitting valid demonstration credentials.
+
+![React room and expense interface](Output/01-react-room-interface.png)
 
 ## Result
 A component-based React frontend was implemented to demonstrate an interactive shared-expense dashboard using sample data and local state.

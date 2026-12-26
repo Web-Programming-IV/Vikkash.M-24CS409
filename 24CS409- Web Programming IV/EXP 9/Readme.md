@@ -2154,7 +2154,11 @@ module.exports = { EXPENSE_CATEGORIES, parseExpenseQuery };
 ## Output
 The 20 automated server tests passed against a temporary MongoDB instance. They verified the aggregation response for a four-roommate test room (four expenses totaling INR 1,580, average INR 395; payer, member-share, category, monthly, and paid/unpaid totals), server-side category/date/payment filtering, amount sorting and pagination, room-membership denial, index discovery, actual explain statistics, authentication, and invalid-input handling. The React production build also completed successfully. These test records were isolated in the temporary test database; the application itself reads the database configured in `server/.env`.
 
-No browser screenshot is available. After connecting the app to the SmartRoom database, capture the signed-in analytics dashboard, the filtered/paginated expense table, and the query-plan/index panel as the experiment output.
+The following screenshot shows the actual EXP 9 analytics interface running locally.
+
+![MongoDB analytics login interface](Output/01-analytics-login-interface.png)
+
+Signed-in aggregation, filtering, pagination, and query-plan screenshots require an available MongoDB URI and account data.
 
 ## Result
 A complete EXP 9 SmartRoom analytics extension was implemented. It uses MongoDB aggregation pipelines and compound indexes for room expense totals, payer/member summaries, category and monthly reports, paid/unpaid shares, safe server-side filtering, sorting, pagination, room-scoped authorization, and measured query-plan diagnostics. The tested frontend build and API integration suite completed successfully.
